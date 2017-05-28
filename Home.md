@@ -37,7 +37,7 @@ A texturetype is a definition of what advanced texture logic to apply to a textu
 * `r`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `v`: A multiblock texture. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 
-### Additional Chisel texturetypes.
+### Additional Chisel texturetypes
 
 [Here's a few more texturetypes that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
 
