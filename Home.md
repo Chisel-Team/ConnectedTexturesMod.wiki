@@ -26,6 +26,39 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	         ├─ block : Ranged from 0 to 15. Applies artificial lighting. (Light from torches, glowstone, etc)
 	         └─ sky : Ranged from 0 to 15. Applies daylighting. (Light as if sun-lit in the Day cycle)
 
+### Example - Skeleton filled with defaults
+
+	{
+	  "ctm": {
+	    "ctm_version": 1,
+	    "type": "NORMAL",
+	    "layer": "SOLID",
+	    "textures": [],
+	    "info": {},
+	    "extra": {
+	      "light": 0,
+	    }
+	  }
+	}
+
+Another default skeleton:
+
+	{
+	  "ctm": {
+	    "ctm_version": 1,
+	    "type": "NORMAL",
+	    "layer": "SOLID",
+	    "textures": [],
+	    "info": {},
+	    "extra": {
+	      "light": {
+	        "block": 0,
+	        "sky": 0
+	      },
+	    }
+	  }
+	}
+
 ## Texturetypes
 
 A texturetype is a definition of what advanced texture logic to apply to a texture. Anyone can register their own Texturetype. Below is a list of the texturetypes that we provide on the house. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/tree/master/src/main/java/team/chisel/ctm/client/texture/type).
