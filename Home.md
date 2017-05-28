@@ -19,6 +19,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, TRANSLUCENT, CUTOUT_MIPPED.
 	   ├─ textures : This is an extra textures needed by the texturetype. 
 	   │  └─ An array of extra textures used. 
+	   ├─ info : Additional information used by a texturetype.
 	   └─ extra : ???
 	      └─ light : Fullbright. Can be either an integer or tag compound. From 0 to 15 if integer.
 	         │  See below for options if tag compound.
@@ -27,4 +28,18 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 
 ## Texturetypes
 
-A texturetype is a definition of what advanced texture logic to apply to a texture. 
+A texturetype is a definition of what advanced texture logic to apply to a texture. Anyone can register their own Texturetype. Below is a list of the texturetypes that we provide on the house. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/tree/master/src/main/java/team/chisel/ctm/client/texture/type).
+
+* `normal`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
+* `ctm`: Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
+* `ctmh`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
+* `ctmv`: Vertical-only CTM. Doesn't use anything in the `textures` array.
+* `r`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `v`: A multiblock texture. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+
+### Additional Chisel texturetypes.
+
+[Here's a few more texturetypes that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
+
+* `ar`: Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
+* `sctm`: Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
