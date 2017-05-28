@@ -31,7 +31,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 A texturetype is a definition of what advanced texture logic to apply to a texture. Anyone can register their own Texturetype. Below is a list of the texturetypes that we provide on the house. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/tree/master/src/main/java/team/chisel/ctm/client/texture/type).
 
 * `normal`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
-* `ctm`: Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
+* `ctm`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
 * `ctmh`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
 * `ctmv`: Vertical-only CTM. Doesn't use anything in the `textures` array.
 * `r`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
@@ -41,5 +41,5 @@ A texturetype is a definition of what advanced texture logic to apply to a textu
 
 [Here's a few more texturetypes that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
 
-* `ar`: Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
-* `sctm`: Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
+* `ar`: Stands for Alternating Random. Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
+* `scam`: Simple Connective Texture Map. Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
