@@ -2,9 +2,9 @@ Welcome to the ConnectedTexturesMod wiki!
 
 # Information
 
-This is a re-haul of the parsing of the fancy model system we have in Chisel. We're moving away from the `.cf` and `.ctx` file formats, but you are still able to use them. However, the focus of this re-haul is to move away from `.cf` and `.ctx` file formats and put all of the CTM information into the `.mcmeta`/texture's metadata file. You still may create an override model in the model`.json` file.
+ConnectedTexturesMod (CTM) is an overhaul of Chisel's fancy model system. It moves away from the `.cf` and `.ctx` file formats, however that API will remain functional in Chisel for the time being. The focus of this mod is to allow all of the rendering information to be put into the texture metadata (`.mcmeta`) file. However, more advanced things require edits to the actual model `.json` file.
 
-There isn't much to explained, so all of the information will be on this one page for now.
+There isn't much to explain, so all of the information will be on this one page for now.
 
 ## Additional Metadata structure
 
@@ -15,12 +15,11 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	The root tag
 	└─ ctm : Contains data for CTM to use.
 	   ├─ ctm_version : Set this to 1. Just version checking.
-	   ├─ type : Sets the texture type. See below for a list of texturetypes we add.
-	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, TRANSLUCENT, CUTOUT_MIPPED.
-	   ├─ textures : This is an extra textures needed by the texturetype. 
-	   │  └─ An array of extra textures used. 
-	   ├─ info : Additional information used by a texturetype.
-	   └─ extra : ???
+	   ├─ type : Sets the render type. See below for a list of possible render types.
+	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, CUTOUT_MIPPED, or TRANSLUCENT.
+	   ├─ textures : This is for extra textures needed by the render type. 
+	   │  └─ An array of extra textures used.
+	   └─ extra : Used for any additional information the render, or specific render type, may require.
 	      └─ light : Fullbright. Can be either an integer or tag compound. From 0 to 15 if integer.
 	         │  See below for options if tag compound.
 	         ├─ block : Ranged from 0 to 15. Applies artificial lighting. (Light from torches, glowstone, etc)
@@ -59,20 +58,20 @@ Another default skeleton:
 	  }
 	}
 
-## Texturetypes
+## Render Types
 
-A texturetype is a definition of what advanced texture logic to apply to a texture. Anyone can register their own Texturetype. Below is a list of the texturetypes that we provide on the house. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/tree/master/src/main/java/team/chisel/ctm/client/texture/type).
+A render type is a definition of what advanced texture logic to apply to a texture. Mods can register their own render types. Below is a list of the render types CTM provides by default. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/tree/master/src/main/java/team/chisel/ctm/client/texture/type).
 
-* `normal`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
-* `ctm`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
-* `ctmh`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
-* `ctmv`: Vertical-only CTM. Doesn't use anything in the `textures` array.
-* `r`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
-* `v`: A multiblock texture. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `NORMAL`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
+* `CTM`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
+* `CTMH`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
+* `CTMV`: Vertical-only CTM. Doesn't use anything in the `textures` array.
+* `R`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `V`: A multiblock texture. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 
-### Additional Chisel texturetypes
+### Additional Chisel Render Types
 
 [Here's a few more texturetypes that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
 
-* `ar`: Stands for Alternating Random. Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
-* `sctm`: Simple Connective Texture Map. Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
+* `AR`: Stands for Alternating Random. Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
+* `SCTM`: Simple Connective Texture Map. Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
