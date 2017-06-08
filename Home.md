@@ -25,7 +25,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	         ├─ block : Ranged from 0 to 15. Applies artificial lighting. (Light from torches, glowstone, etc)
 	         └─ sky : Ranged from 0 to 15. Applies daylighting. (Light as if sun-lit in the Day cycle)
 
-### Example - Skeleton filled with defaults
+### Example file - filled with defaults
 
 	{
 	  "ctm": {
@@ -40,7 +40,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	  }
 	}
 
-Another default skeleton:
+Another example file:
 
 	{
 	  "ctm": {
