@@ -66,8 +66,8 @@ A render type is a definition of what advanced texture logic to apply to a textu
 * `CTM`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
 * `CTMH`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
 * `CTMV`: Vertical-only CTM. Doesn't use anything in the `textures` array.
-* `R`: Randomized textures. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
-* `V`: A multiblock texture. Declare the `size` in the `info` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `R`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `V`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 
 ### Additional Chisel Render Types
 
