@@ -33,7 +33,6 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	    "type": "NORMAL",
 	    "layer": "SOLID",
 	    "textures": [],
-	    "info": {},
 	    "extra": {
 	      "light": 0,
 	    }
@@ -48,7 +47,6 @@ Another example file:
 	    "type": "NORMAL",
 	    "layer": "SOLID",
 	    "textures": [],
-	    "info": {},
 	    "extra": {
 	      "light": {
 	        "block": 0,
