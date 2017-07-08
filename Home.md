@@ -15,7 +15,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	The root tag
 	└─ ctm : Contains data for CTM to use.
 	   ├─ ctm_version : Set this to 1. Just version checking.
-           ├─ proxy : A texture to use instead of this one. Used for resourcepacks/mods that want to use an entirely different texture when CTM is present. If this is defined, nothing else (aside from ctm_version) can be defined.
+	   ├─ proxy : A texture to use instead of this one. Used for resourcepacks/mods that want to use an entirely different texture when CTM is present. If this is defined, nothing else (aside from ctm_version) can be defined.
 	   ├─ type : Sets the render type. See below for a list of possible render types.
 	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, CUTOUT_MIPPED, or TRANSLUCENT.
 	   ├─ textures : This is for extra textures needed by the render type. 
