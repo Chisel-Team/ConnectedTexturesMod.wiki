@@ -68,10 +68,12 @@ A render type is a definition of what advanced texture logic to apply to a textu
 * `CTMV`: Vertical-only CTM. Doesn't use anything in the `textures` array.
 * `R`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `V`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `EDGES`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requries two extra textures, a CTM map, and one extra 1x1 texture for a fully obscured face.
+* `EDGES_FULL`: For the same use as `EDGES`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed.
 
 ### Additional Chisel Render Types
 
-[Here's a few more texturetypes that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
+[Here's a few more texture types that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
 
 * `AR`: Stands for Alternating Random. Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
 * `SCTM`: Simple Connective Texture Map. Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
