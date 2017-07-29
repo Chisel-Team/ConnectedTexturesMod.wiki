@@ -21,7 +21,9 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, CUTOUT_MIPPED, or TRANSLUCENT.
 	   ├─ textures : This is for extra textures needed by the render type. 
 	   │  └─ An array of extra textures used.
-	   └─ extra : Used for any additional information the render, or specific render type, may require. See the [extra data wiki page](extra-data) for more info.
+	   └─ extra : Used for any additional information the render, or specific render type, may require.
+
+For more information on the "extra" tag, see [the wiki page](extra_data) for it.
 
 ### Example file - filled with defaults
 
