@@ -30,7 +30,7 @@ For more information on the "extra" tag, see [the wiki page](Extra-Data) for it.
 	{
 	  "ctm": {
 	    "ctm_version": 1,
-	    "type": "NORMAL",
+	    "type": "normal",
 	    "layer": "SOLID",
 	    "textures": [],
 	    "extra": {
@@ -44,7 +44,7 @@ Another example file:
 	{
 	  "ctm": {
 	    "ctm_version": 1,
-	    "type": "NORMAL",
+	    "type": "normal",
 	    "layer": "SOLID",
 	    "textures": [],
 	    "extra": {
@@ -60,14 +60,14 @@ Another example file:
 
 A render type is a definition of what advanced texture logic to apply to a texture. Mods can register their own render types. Below is a list of the render types CTM provides by default. [Here is the directory that they are located at in CTM](https://github.com/Chisel-Team/ConnectedTexturesMod/blob/1.12/dev/src/main/java/team/chisel/ctm/client/texture/type).
 
-* `NORMAL`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
-* `CTM`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
-* `CTMH`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
-* `CTMV`: Vertical-only CTM. Doesn't use anything in the `textures` array.
-* `R`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
-* `V`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
-* `EDGES`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requries two extra textures in the `textures` array; a 2x2 of textures forming a CTM map, and one extra texture for a fully obscured face (1x1 array of textures).
-* `EDGES_FULL`: For the same use as `EDGES`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed. Requires one extra texture in the `textures` array.
+* `normal`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
+* `ctm`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
+* `ctm_horizontal`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
+* `pillar`: Vertical-only CTM. Doesn't use anything in the `textures` array.
+* `random`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `pattern`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
+* `edges`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requires two extra textures in the `textures` array; a 2x2 of textures forming a CTM map, and one extra texture for a fully obscured face (1x1 array of textures).
+* `edges_full`: For the same use as `edges`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed. Requires one extra texture in the `textures` array.
 
 ### Additional Chisel Render Types
 
