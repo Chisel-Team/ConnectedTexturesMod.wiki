@@ -42,8 +42,9 @@ extra
       |    └─ predicate : A single predicate or an array of predicates. Multiple will be combined with AND.
       |         └─ A Predicate : Defines a boolean value based on a single property of a blockstate.
       |              ├─ A Property Name : A property value. Only a single property/value pair can be given. For example, if this was used for wool, the JSON could look like `"color": "red"`.
-      |              └─ compare_func : The function to compare the property against. Can be one of "=", "!=", ">", "<", ">=", or "<=". For example, could be used to compare against the level of a water block, 
-      |                                and accept any level above a given value. When left out, defaults to "=".
+      |              └─ compare_func : The function to compare the property against. Can be one of "=", "!=", ">", "<", ">=", or "<=". 
+      |                                For example, could be used to compare against the level of a water block, and accept any level 
+      |                                above a given value. When left out, defaults to "=".
       ├─ default : The fallback condition when no override is given. Can be an array of conditions.
       └─ UP / DOWN / NORTH / SOUTH / EAST / WEST : A condition or array of conditions for this side. Side-override conditions have a special field, shown below.
            └─ defer : Either "and" or "or", defines how this condition will combine with "default". If this is left out, this condition will entirely override the default.
