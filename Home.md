@@ -21,11 +21,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	   ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, CUTOUT_MIPPED, or TRANSLUCENT.
 	   ├─ textures : This is for extra textures needed by the render type. 
 	   │  └─ An array of extra textures used.
-	   └─ extra : Used for any additional information the render, or specific render type, may require.
-	      └─ light : Fullbright. Can be either an integer or tag compound. From 0 to 15 if integer.
-	         │  See below for options if tag compound.
-	         ├─ block : Ranged from 0 to 15. Applies artificial lighting. (Light from torches, glowstone, etc)
-	         └─ sky : Ranged from 0 to 15. Applies daylighting. (Light as if sun-lit in the Day cycle)
+	   └─ extra : Used for any additional information the render, or specific render type, may require. See the [extra data wiki page](extra-data) for more info.
 
 ### Example file - filled with defaults
 
