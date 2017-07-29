@@ -23,7 +23,7 @@ We add some extra parsing to read additional data in Vanilla's tag structure. Be
 	   │  └─ An array of extra textures used.
 	   └─ extra : Used for any additional information the render, or specific render type, may require.
 
-For more information on the "extra" tag, see [the wiki page](extra_data) for it.
+For more information on the "extra" tag, see [the wiki page](Extra-Data) for it.
 
 ### Example file - filled with defaults
 
