@@ -68,8 +68,8 @@ A render type is a definition of what advanced texture logic to apply to a textu
 * `CTMV`: Vertical-only CTM. Doesn't use anything in the `textures` array.
 * `R`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `V`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
-* `EDGES`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requries two extra textures, a CTM map, and one extra 1x1 texture for a fully obscured face.
-* `EDGES_FULL`: For the same use as `EDGES`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed.
+* `EDGES`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requries two extra textures in the `textures` array; a 2x2 of textures forming a CTM map, and one extra texture for a fully obscured face (1x1 array of textures).
+* `EDGES_FULL`: For the same use as `EDGES`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed. Requires one extra texture in the `textures` array.
 
 ### Additional Chisel Render Types
 
