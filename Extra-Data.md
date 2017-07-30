@@ -65,7 +65,7 @@ This would cause the CTM to connect to any water. Or even simpler, one might jus
 
 ```
 "extra": {
-  "connectTo": [{
+  "connect_to": [{
     "block": "portal"
   }]
 }
