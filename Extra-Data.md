@@ -30,9 +30,21 @@ extra
   └─ height : The width of the map, a number greater than 0.
 ```
 
-### CTM Connectable States
+### CTM and CTM Subtypes
 
-For "ctm" and all other CTM subtypes (currently "ctm_horizontal", "edges", and "edges_full"), the states which the block will visually connect to can be specified. If none are specified, it defaults to the same state as the block this texture is applied to. The syntax is as follows:
+This covers `ctm` and all other CT subtypes (currently `ctm_horizontal`, `edges`, and `edges_full`)
+
+#### Ignoring States and Obscured Faces
+
+```
+extra
+  ├─ ignore_states : Boolean setting. If true, it will allow connections to other blockstate variations of the same block.
+  └─ connect_inside : Boolean setting. If true, it will allow connections to the block even if its face is obscured by another block of itself.. 
+```
+
+#### Conditional Connections
+
+For `ctm` and all other CTM subtypes (currently `ctm_horizontal`, `edges`, and `edges_full`), the states which the block will visually connect to can be specified. If none are specified, it defaults to the same state as the block this texture is applied to. The syntax is as follows:
 
 ```
 extra
