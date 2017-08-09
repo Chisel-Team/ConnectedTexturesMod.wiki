@@ -19,10 +19,12 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
            │  └─ An array of extra textures used.
            └─ extra : Used for any additional information the render, or specific render type, may require.
 
-## Example - Stone Slabs
+## Examples
+
+### Double Stone Slabs
 
 <details>
-    <summary><small>nested</small> stuff</summary><p>
+    <summary> Click here to expand <i>double_stone.json</i> </summary><p>
 <!-- alternative placement of p shown above -->
 
 ```json
@@ -142,6 +144,77 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
             }
         }
     }
-}```
+}
+```
 
 </p></details>
+
+
+
+Ok, that's a bit much to look at, right? The cleaner version is below:
+
+<details>
+    <summary> Cleaned version of <i>double_stone.json</i> </summary><p>
+<!-- alternative placement of p shown above -->
+
+```json
+{
+    "parent": "block/block",
+    "textures": {
+        "end": "blocks/stone_slab_top",
+        "side": "blocks/stone_slab_side",
+        "particle": "blocks/stone_slab_top"
+    },
+    "elements": [{
+        	"from": [ 0, 0, 0 ],
+            "to": [ 16, 8, 16 ],
+            "faces": {
+                "down":  { "texture": "#end" , "cullface": "down" , "tintindex": 0 },
+                "north": { "texture": "#side", "cullface": "north", "tintindex": 2 },
+                "south": { "texture": "#side", "cullface": "south", "tintindex": 2 },
+                "west":  { "texture": "#side", "cullface": "west" , "tintindex": 2 },
+                "east":  { "texture": "#side", "cullface": "east" , "tintindex": 2 }
+            }
+        }, {
+        	"from": [ 0, 8, 0 ],
+            "to": [ 16, 16, 16 ],
+            "faces": {
+                "up":    { "texture": "#end" , "cullface": "up"   , "tintindex": 1 },
+                "north": { "texture": "#side", "cullface": "north", "tintindex": 3 },
+                "south": { "texture": "#side", "cullface": "south", "tintindex": 3 },
+                "west":  { "texture": "#side", "cullface": "west" , "tintindex": 3 },
+                "east":  { "texture": "#side", "cullface": "east" , "tintindex": 3 }
+            }
+        }
+    ],
+    "ctm_version": 1,
+    "ctm_overrides": {
+        "0": { "type": "ctm", "textures": [ "blocks/stone_slab_top_ctm"  ], "extra": { "connect_to": [
+        	{ "block": "double_stone_slab", "predicate": [{ "variant": "stone" }, { "seamless": false   }]},
+        	{ "block": "stone_slab"       , "predicate": [{ "variant": "stone" }, { "half":    "bottom" }]}
+        ]}},
+        "1": { "type": "ctm", "textures": [ "blocks/stone_slab_top_ctm"  ], "extra": { "connect_to": [
+        	{ "block": "double_stone_slab", "predicate": [{ "variant": "stone" }, { "seamless": false   }]},
+        	{ "block": "stone_slab"       , "predicate": [{ "variant": "stone" }, { "half":    "top"    }]}
+        ]}},
+        "2": { "type": "ctm", "textures": [ "blocks/stone_slab_side_ctm" ], "extra": { "connect_to": [
+        	{ "block": "double_stone_slab", "predicate": [{ "variant": "stone" }, { "seamless": false   }]},
+        	{ "block": "stone_slab"       , "predicate": [{ "variant": "stone" }, { "half":    "bottom" }]}
+        ]}},
+        "3": { "type": "ctm", "textures": [ "blocks/stone_slab_side_ctm" ], "extra": { "connect_to": [
+        	{ "block": "double_stone_slab", "predicate": [{ "variant": "stone" }, { "seamless": false   }]},
+        	{ "block": "stone_slab"       , "predicate": [{ "variant": "stone" }, { "half":    "top"    }]}
+        ]}}
+    }
+}
+```
+
+</p></details>
+
+
+
+Observe that the layout for the model is practically identical to the vanilla Double Stone Slabs model, except that there are two cuboids, one half-cube on top and other half-cube on bottom. They all use different `tintindex` ids as well. These are pointed at by the ids inside the `ctm_overrides` compound.
+
+The specific override itself replaces the ctm data of the original texture target with the overriding data. There is no partial override, all of the old ctm data is wiped and replaced with the override.
+
+These overrides contain the `ctm` rendertype include [conditional connections](https://github.com/Chisel-Team/ConnectedTexturesMod/wiki/Extra-Data#conditional-connections), allowing them to not only connect to itself but also the neighboring respective half-slab.
