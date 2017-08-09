@@ -31,6 +31,8 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
 
 The Twilight Forest had these blocks that were giant and took up 4 blocks cubed of space. Something similar in terms of block texture can be accomplished as seen below:
 
+---
+
 <details>
     <summary><b>Click here to expand <i>cobblestone.json</i></b></summary><p>
 <!-- alternative placement of p shown above -->
@@ -65,8 +67,9 @@ The Twilight Forest had these blocks that were giant and took up 4 blocks cubed 
   }
 }
 ```
----
 </p></details>
+
+---
 
 The benefits of this method instead of directly putting the mcmeta on the `cobblestone.png` file itself is that the only specifically the Cobblestone block will be receiving this effect. Other blocks that use this texture like the Lever will not.
 
