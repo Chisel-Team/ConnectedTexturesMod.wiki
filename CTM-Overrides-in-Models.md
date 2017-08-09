@@ -19,12 +19,63 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
            │  └─ An array of extra textures used.
            └─ extra : Used for any additional information the render, or specific render type, may require.
 
+***Warning: Any models that use a model with the*** `ctm_version` ***set to the active version as a parent must contain the same flag. Or else it will break with the following parsing error:***
+
+`java.lang.IllegalStateException: vanilla model 'net.minecraft.client.renderer.block.model.ModelBlock' can't have non-vanilla parent`
+
+***This actually includes item models!*** All you'll need to do is add the `ctm_version` tag and then it will work just fine.
+
 ## Examples
+
+### "Giant" block of Cobblestone
+
+The Twilight Forest had these blocks that were giant and took up 4 blocks cubed of space. Something similar in terms of block texture can be accomplished as seen below:
+
+<details>
+    <summary><b>Click here to expand <i>cobblestone.json</i></b></summary><p>
+<!-- alternative placement of p shown above -->
+
+```json
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "#all",
+    "all": "blocks/cobblestone"
+  },
+  "elements": [{
+    "from": [ 0, 0, 0 ],
+    "to": [ 16, 16, 16 ],
+    "faces": {
+      "down":  { "texture": "#all", "tintindex": 0, "cullface": "down"  },
+      "up":    { "texture": "#all", "tintindex": 0, "cullface": "up"    },
+      "north": { "texture": "#all", "tintindex": 0, "cullface": "north" },
+      "south": { "texture": "#all", "tintindex": 0, "cullface": "south" },
+      "west":  { "texture": "#all", "tintindex": 0, "cullface": "west"  },
+      "east":  { "texture": "#all", "tintindex": 0, "cullface": "east"  }
+    }
+  }],
+  "ctm_version": 1,
+  "ctm_overrides": {
+    "0": {
+      "type": "V",
+      "extras": {
+        "size": 4
+      }
+    }
+  }
+}
+```
+---
+</p></details>
+
+The benefits of this method instead of directly putting the mcmeta on the `cobblestone.png` file itself is that the only specifically the Cobblestone block will be receiving this effect. Other blocks that use this texture like the Lever will not.
 
 ### Double Stone Slabs
 
+---
+
 <details>
-    <summary> Click here to expand <i>double_stone.json</i> </summary><p>
+    <summary><b>Click here to expand <i>double_stone.json</i></b></summary><p>
 <!-- alternative placement of p shown above -->
 
 ```json
@@ -149,12 +200,12 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
 
 </p></details>
 
-
+---
 
 Ok, that's a bit much to look at, right? The cleaner version is below:
 
 <details>
-    <summary> Cleaned version of <i>double_stone.json</i> </summary><p>
+    <summary><b>Cleaned version of <i>double_stone.json</i></b></summary><p>
 <!-- alternative placement of p shown above -->
 
 ```json
@@ -211,7 +262,7 @@ Ok, that's a bit much to look at, right? The cleaner version is below:
 
 </p></details>
 
-
+---
 
 Observe that the layout for the model is practically identical to the vanilla Double Stone Slabs model, except that there are two cuboids, one half-cube on top and other half-cube on bottom. They all use different `tintindex` ids as well. These are pointed at by the ids inside the `ctm_overrides` compound.
 
