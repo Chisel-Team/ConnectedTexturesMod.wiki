@@ -24,7 +24,7 @@ For more information on the "extra" tag, see [the wiki page](Extra-Data) for it.
 	    "layer": "SOLID",
 	    "textures": [],
 	    "extra": {
-	      "light": 0,
+	      "light": 0
 	    }
 	  }
 	}
