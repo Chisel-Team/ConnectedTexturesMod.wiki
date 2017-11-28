@@ -75,7 +75,7 @@ A render type is a definition of what advanced texture logic to apply to a textu
 * `normal`: Default. Plain texture without any special logic. This is assumed if `type` is not defined in the metadata file. Doesn't use anything in the `textures` array.
 * `ctm`: Connective Textures Map. Regular Connected Textures logic. Uses the first texture in the `textures` array as its CTM complement.
 * `ctm_horizontal`: Horizontal-only CTM. Doesn't use anything in the `textures` array.
-* `pillar`: Vertical-only CTM. Doesn't use anything in the `textures` array.
+* `pillar`: State-less pillar logic. The texture will attempt to connect above/below it, or horizontally to form a pillar. Uses the first texture in the `textures` array as map for the 4 orientations of a pillar.
 * `random`: Randomized textures. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `pattern`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `edges`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requires two extra textures in the `textures` array; a 2x2 of textures forming a CTM map, and one extra texture for a fully obscured face (1x1 array of textures).
