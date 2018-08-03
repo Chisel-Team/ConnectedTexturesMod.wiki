@@ -19,12 +19,6 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
            │  └─ An array of extra textures used.
            └─ extra : Used for any additional information the render, or specific render type, may require.
 
-***Warning: Any models that use a model with the*** `ctm_version` ***set to the active version as a parent must contain the same flag. Or else it will break with the following parsing error:***
-
-`java.lang.IllegalStateException: vanilla model 'net.minecraft.client.renderer.block.model.ModelBlock' can't have non-vanilla parent`
-
-***This actually includes item models!*** All you'll need to do is add the `ctm_version` tag and then it will work just fine.
-
 ## Examples
 
 ### "Giant" block of Cobblestone
