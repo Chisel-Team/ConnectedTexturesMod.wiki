@@ -80,6 +80,7 @@ A render type is a definition of what advanced texture logic to apply to a textu
 * `pattern`: A multiblock texture. Declare the `size` in the `extra` compound to define the diameter of the texture. Doesn't use anything in the `textures` array.
 * `edges`: A special case of CTM, to be used when a block "changes" based on its surroundings. Requires two extra textures in the `textures` array; a 2x2 of textures forming a CTM map, and one extra texture for a fully obscured face (1x1 array of textures).
 * `edges_full`: For the same use as `edges`, however it uses a full block texture for each variant. This can be used for more gradual transition, but is a bit more limited in the number of combinations that can be displayed. Requires one extra texture in the `textures` array.
+* `eldritch`: A strange type which is used for Chisel's "temple" blocks. Splits the texture into quadrants and perturbs the center vertex randomly, to warp each face slightly. Doesn't use anything in the `textures` array.
 
 ### Additional Chisel Render Types
 
