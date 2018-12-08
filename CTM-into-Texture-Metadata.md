@@ -53,7 +53,7 @@ Another example file:
         "ctm": {
             "ctm_version": 1,
             "layer": "TRANSLUCENT",
-            "type": "EDGES",
+            "type": "edges",
             "textures": [
                 "blocks/obsidian_halo_ctm",
                 "blocks/obsidian_halo_ob"
