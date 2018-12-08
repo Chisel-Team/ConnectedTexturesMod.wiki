@@ -53,7 +53,7 @@ The Twilight Forest had these blocks that were giant and took up 4 blocks cubed 
   "ctm_version": 1,
   "ctm_overrides": {
     "0": {
-      "type": "V",
+      "type": "pattern",
       "extras": {
         "size": 4
       }
