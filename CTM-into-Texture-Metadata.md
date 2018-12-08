@@ -83,7 +83,7 @@ A render type is a definition of what advanced texture logic to apply to a textu
 
 ### Additional Chisel Render Types
 
-[Here's a few more texture types that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.10/dev/src/main/java/team/chisel/client/render/type).
+[Here's a few more texture types that Chisel registers](https://github.com/Chisel-Team/Chisel/tree/1.12/dev/src/main/java/team/chisel/client/render/type).
 
 * `AR`: Stands for Alternating Random. Uses a 2x2 of textures, in a checkerboard. The checkerboard alternates between odds and evens. Numbers between 0 and 3 are decided on the spot.
 * `SCTM`: Simple Connective Texture Map. Uses a 2x2 of textures, in a simplistic CTM formation. Imitates the connection logic for AE Controllers.
