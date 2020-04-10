@@ -15,6 +15,7 @@ The improved Model structure is as follows, after the [Vanilla Model `json` tags
            │	      If this is defined, nothing else (aside from ctm_version) can be defined.
            ├─ type : Sets the render type. See below for a list of possible render types.
            ├─ layer : Sets rendering layer for texture. Can be: SOLID, CUTOUT, CUTOUT_MIPPED, or TRANSLUCENT.
+           ├─ texture : A texture location to use instead of the texture in the element. Like proxy, but only for the texture itself and not associated metadata.
            ├─ textures : This is for extra textures needed by the render type. 
            │  └─ An array of extra textures used.
            └─ extra : Used for any additional information the render, or specific render type, may require.
